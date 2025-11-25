@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MovieHub — огляди та рейтинги</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">MovieHub</h1>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Пошук фільмів або акторів..." />
+        <select id="genreFilter">
+          <option value="">Усі жанри</option>
+          <option>Драма</option>
+          <option>Наукова фантастика</option>
+          <option>Комедія</option>
+          <option>Документальний</option>
+          <option>Пригоди</option>
+        </select>
+
+        <select id="sortBy">
+          <option value="rating_desc">Рейтинг ↓</option>
+          <option value="rating_asc">Рейтинг ↑</option>
+          <option value="year_desc">Рік ↓</option>
+          <option value="year_asc">Рік ↑</option>
+          <option value="title_asc">Назва A→Z</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h2>Твій простір для фільмів</h2>
+          <p>Пошук, фільтрація, швидкий перегляд деталей і збереження у список «Обране» — все просто і швидко.</p>
+          <button id="showFavorites" class="btn">Показати обране</button>
+        </div>
+        <div class="hero-right">
+          <!-- локальне зображення, додане користувачем -->
+          <img src="/mnt/data/зображення_2025-11-25_074352917.png" alt="featured" />
+        </div>
+      </div>
+    </section>
+
+    <section class="movies container">
+      <h3>Фільми</h3>
+      <div id="moviesGrid" class="grid">
+        <!-- JS згенерує карточки тут -->
+      </div>
+    </section>
+
+    <section class="info container">
+      <h3>Короткі статті</h3>
+      <div class="info-grid">
+        <article>
+          <h4>Як читати рейтинг?</h4>
+          <p>Рейтинг — середнє оцінок глядачів. Ми показуємо як числове значення, так і візуальні зірки.</p>
+        </article>
+
+        <article>
+          <h4>Порада</h4>
+          <p>Натисни на картку, щоб побачити опис, акторів і трейлер (якщо доступний).</p>
+        </article>
+
+        <article>
+          <h4>Зберігай у «Обране»</h4>
+          <p>Збережені фільми залишаються в браузері — натискай ⭐ у картці.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> MovieHub — приклад студентського проєкту</small>
+    </div>
+  </footer>
+
+  <!-- Modal for movie details -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="modalClose" class="modal-close" aria-label="Закрити">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
